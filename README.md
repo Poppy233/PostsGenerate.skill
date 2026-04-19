@@ -79,21 +79,6 @@ This creates:
 dist/posts-generate.skill
 ```
 
-### Publishing
-
-This repository shell is designed to be pushed as a standalone public repository.
-
-Recommended release assets:
-
-- the repository contents
-- a tagged release
-- the generated `dist/posts-generate.skill` archive
-
-### Notes
-
-- The skill intentionally keeps the skill directory itself minimal and portable.
-- Repository-level documentation lives outside the skill folder so the skill stays clean for cross-client reuse.
-
 Back to language switch: [English](#english) | [中文](#中文)
 
 ---
@@ -172,20 +157,5 @@ python scripts/package_skill.py
 ```text
 dist/posts-generate.skill
 ```
-
-### 发布说明
-
-该仓库结构可直接作为独立公开仓库进行发布。
-
-推荐的发布资产：
-
-- 仓库内容本身
-- 带标签的 Release
-- 生成的 `dist/posts-generate.skill` 归档
-
-### 备注
-
-- 技能目录本身保持最小化、便携化设计。
-- 仓库级文档放在技能目录外，便于跨客户端复用并保持技能目录整洁。
 
 返回语言切换： [English](#english) | [中文](#中文)
