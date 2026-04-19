@@ -1,0 +1,4 @@
+interface:
+  display_name: "PostsGenerate"
+  short_description: "Interactive social post generation"
+  default_prompt: "Use $posts-generate to create platform-fit social posts in the user's requested language or the user's own language."
