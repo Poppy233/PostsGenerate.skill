@@ -1,71 +1,97 @@
 # PostsGenerate
+### Turn incomplete social-post requests into platform-fit short-form copy.
 
-Language / 语言: [English](#english) | [中文](#中文)
+![License: MIT](https://img.shields.io/badge/license-MIT-16a34a.svg)
+![Format: .skill](https://img.shields.io/badge/format-.skill-111827.svg)
+![Category: Social Copy](https://img.shields.io/badge/category-social_copy-2563eb.svg)
 
----
+Language: **English** | [简体中文](README_ZH.md)
 
-## English
+Have a topic but no clear angle yet? Need multiple hooks before you commit to a final draft? Want platform-native copy instead of generic "AI-sounding" social posts?
 
-`PostsGenerate` is an AgentSkills-compatible skill for interactive short-form social post creation.
+`PostsGenerate` is an AgentSkills-compatible skill for interactive short-form social writing. It helps an agent clarify the brief, generate multiple candidates, shortlist and score them, rewrite the strongest options, and package the final output for the target platform.
 
-It helps an agent:
+This repository includes both the editable skill folder and a prebuilt `.skill` archive for distribution.
 
-- clarify incomplete post briefs
-- generate multiple candidate hooks or directions
-- shortlist and score candidates
-- rewrite the strongest options
-- deliver platform-fit social copy
-
-The skill documentation is written in English for portability, but the generated post language follows the user's instruction. If the user does not explicitly choose a language, the final copy should follow the user's own language.
-
-### Repository Layout
-
-```text
-posts-generate-repo/
-├── LICENSE
-├── README.md
-├── scripts/
-│   └── package_skill.py
-└── posts-generate/
-    ├── SKILL.md
-    ├── agents/openai.yaml
-    ├── references/
-    └── templates/
-```
-
-### Skill Name
+## Quick Facts
 
 - Technical skill name: `posts-generate`
 - Display name: `PostsGenerate`
+- Primary use: interactive short-form social post generation
+- Distribution formats: skill folder and `.skill` archive
+- Output language: follows the user's requested language or implied publishing language
 
-### What It Covers
+## Why Use PostsGenerate
 
-Use this skill for short-form social content such as:
+- Turn vague requests into a usable brief before drafting.
+- Generate multiple genuinely different hooks or directions instead of settling on the first draft.
+- Apply platform-specific structure and tone before expanding the final copy.
+- Score and rewrite the strongest candidates instead of polishing weak ones.
+- Keep factual claims conservative and avoid inventing quotes, data, or personal experience.
+
+## Best For
 
 - X posts
 - LinkedIn posts
 - Weibo posts
 - Xiaohongshu notes
 - Douyin or TikTok hooks and captions
-- WeChat Moments, group copy, and short forwarding text
+- WeChat Moments copy, short forwarding text, and group copy
+- hashtags, title variants, CTA variants, reply prompts, and cover text
 
-Do not use this skill for long-form reports, newsletters, or article-length writing.
+## Not Designed For
 
-### Language Behavior
+- long-form articles
+- newsletters
+- whitepapers
+- deep research reports
+- multi-section public account essays
 
-The final output language follows this priority:
+If the request clearly exceeds short-form scope, switch to a long-form writing or research skill instead.
 
-1. the language explicitly requested by the user
-2. the language strongly implied by the target audience or publishing need
-3. the language used by the user in the current conversation
+## How The Skill Works
 
-### Installation Options
+1. Confirm the `4+1` brief: platform, topic, target audience, single target action, and length constraint.
+2. Apply the platform lens before drafting.
+3. Generate multiple hooks or directions first.
+4. Shortlist the best options before expanding them.
+5. Score and rank the strongest candidates.
+6. Diagnose weaknesses and rewrite the top contenders.
+7. Add packaging only after the core copy is already working.
 
-#### Option 1: Use the skill folder directly
+Default generation ranges:
 
-Use the `posts-generate/` directory as a normal AgentSkills-compatible skill folder.
+- `X`, `Weibo`, `Douyin`, `TikTok`: start with `20` hooks or openers
+- `LinkedIn`, `Xiaohongshu`, `WeChat`: start with `12` directions or openers
 
-#### Option 2: Package it as a `.skill` archive
+## Quick Start
+
+If your agent runtime supports skill-name invocation, ask it to use `$posts-generate`.
+
+Example:
+
+```text
+Use $posts-generate to create 12 LinkedIn post directions about how small teams
+can adopt AI workflows without adding process overhead. Audience: startup
+operators. Goal: get saves and thoughtful comments. Keep the final copy in
+English.
+```
+
+## Installation
+
+### Option 1: Use the skill folder directly
+
+Use [`posts-generate/`](posts-generate) as a standard AgentSkills-compatible skill directory in your runtime.
+
+### Option 2: Use the packaged archive
+
+Install the prebuilt archive from:
+
+```text
+dist/posts-generate.skill
+```
+
+### Rebuild the `.skill` package
 
 Run:
 
@@ -73,89 +99,75 @@ Run:
 python scripts/package_skill.py
 ```
 
-This creates:
+This recreates:
 
 ```text
 dist/posts-generate.skill
 ```
 
-Back to language switch: [English](#english) | [中文](#中文)
-
----
-
-## 中文
-
-`PostsGenerate` 是一个兼容 AgentSkills 的技能，用于交互式生成短内容社交媒体文案。
-
-它可以帮助智能体：
-
-- 澄清不完整的发帖需求
-- 生成多个候选开头或内容方向
-- 对候选内容进行筛选与打分
-- 重写并优化最强候选
-- 产出更适配平台的社交文案
-
-为了可移植性，技能文档使用英文编写；但最终生成文案的语言遵循用户指令。如果用户没有明确指定语言，最终文案应跟随用户当前会话语言。
-
-### 仓库结构
+## Repository Layout
 
 ```text
 posts-generate-repo/
-├── LICENSE
-├── README.md
-├── scripts/
-│   └── package_skill.py
-└── posts-generate/
-    ├── SKILL.md
-    ├── agents/openai.yaml
-    ├── references/
-    └── templates/
+|-- LICENSE
+|-- README.md
+|-- README_ZH.md
+|-- dist/
+|   `-- posts-generate.skill
+|-- posts-generate/
+|   |-- SKILL.md
+|   |-- agents/
+|   |   `-- openai.yaml
+|   |-- references/
+|   |   |-- clarification-playbook.md
+|   |   |-- language-policy.md
+|   |   |-- length-constraints.md
+|   |   |-- platform-playbook.md
+|   |   |-- rewrite-rules.md
+|   |   |-- safety-notes.md
+|   |   `-- scoring-rubrics.md
+|   `-- templates/
+|       |-- alternatives-template.md
+|       |-- brief-template.md
+|       |-- final-template.md
+|       |-- output-template.md
+|       |-- packaging-template.md
+|       `-- scorecard-template.md
+`-- scripts/
+    `-- package_skill.py
 ```
 
-### 技能名称
+## Language Behavior
 
-- 技术名：`posts-generate`
-- 展示名：`PostsGenerate`
+The skill documentation is written in English for portability, but the final social copy follows this priority:
 
-### 适用范围
+1. the language explicitly requested by the user
+2. the language implied by the audience, platform, or campaign context
+3. the language used by the user in the current conversation
 
-本技能适用于以下短内容社交场景：
+The skill should not default to English output just because the instructions are written in English.
 
-- X 帖子
-- LinkedIn 帖子
-- 微博帖子
-- 小红书笔记
-- 抖音或 TikTok 的钩子和文案
-- 微信朋友圈、群发文案和短转发文案
+## Default Deliverables
 
-不适用于长报告、newsletter 或文章级长内容写作。
+Default outputs:
 
-### 语言行为
+- `final.md`: the recommended final version
+- `scorecard.md`: why the winning version won
 
-最终输出语言遵循以下优先级：
+Optional outputs:
 
-1. 用户明确指定的语言
-2. 目标受众或发布场景强烈暗示的语言
-3. 用户在当前会话中使用的语言
+- `alternatives.md`: other strong candidates
+- `packaging.md`: hashtags, CTA variants, title options, cover text, or related extras
 
-### 安装方式
+If the runtime supports file delivery, prefer files. Otherwise, return the same structure inline in the conversation.
 
-#### 方式 1：直接使用技能目录
+## Resource Map
 
-将 `posts-generate/` 目录作为标准 AgentSkills 兼容技能目录直接使用。
+- Skill definition: [`posts-generate/SKILL.md`](posts-generate/SKILL.md)
+- Agent entry: [`posts-generate/agents/openai.yaml`](posts-generate/agents/openai.yaml)
+- Platform guidance: [`posts-generate/references/platform-playbook.md`](posts-generate/references/platform-playbook.md)
+- Language policy: [`posts-generate/references/language-policy.md`](posts-generate/references/language-policy.md)
+- Brief structure: [`posts-generate/templates/brief-template.md`](posts-generate/templates/brief-template.md)
+- Output structure: [`posts-generate/templates/output-template.md`](posts-generate/templates/output-template.md)
 
-#### 方式 2：打包为 `.skill` 归档
-
-运行：
-
-```bash
-python scripts/package_skill.py
-```
-
-将生成：
-
-```text
-dist/posts-generate.skill
-```
-
-返回语言切换： [English](#english) | [中文](#中文)
+Back to language switch: **English** | [简体中文](README_ZH.md)
